@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Oops! The page you're looking for doesn't exist." />
+  <title>404 - Page Not Found | EFK Learning</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .error-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--light) 0%, var(--gray-light) 100%);
+      padding: 20px;
+    }
+
+    .error-content {
+      text-align: center;
+      animation: slideUp 0.6s ease;
+    }
+
+    .error-code {
+      font-size: 6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .error-message {
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin: 15px 0;
+      font-weight: 700;
+    }
+
+    .error-description {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin: 20px 0 40px 0;
+      max-width: 500px;
+    }
+
+    .error-illustration {
+      font-size: 5rem;
+      margin: 30px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .error-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="error-container">
+    <div class="error-content">
+      <h1 class="error-code">404</h1>
+      <p class="error-illustration">🦉</p>
+      <h2 class="error-message">Oops! Page Not Found</h2>
+      <p class="error-description">
+        The page you're looking for doesn't exist or has been moved. 
+        Let's get you back on track with your learning journey.
+      </p>
+      
+      <div class="error-actions">
+        <a href="index.html" class="btn-primary">Go Home</a>
+        <a href="dashboard.html" class="btn-secondary">Go to Dashboard</a>
+      </div>
+
+      <p style="margin-top: 40px; color: var(--text-light); font-size: 0.9rem;">
+        If you think this is a mistake, <a href="mailto:support@efklearning.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">contact us</a>.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

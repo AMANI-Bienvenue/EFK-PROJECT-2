@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress | EFK Learning</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">EFK Learning</div>
+    <nav>
+      <a href="dashboard.html" class="btn-outline">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Progress Container -->
+  <div class="dashboard-container">
+    <h3>Your Learning Progress 📊</h3>
+    <p class="dashboard-subtitle">Keep up with your daily learning routine</p>
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px;">
+      <h4 style="margin-bottom: 20px; color: var(--dark); font-weight: 700;">This Week</h4>
+      
+      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 30px;">
+        <div style="text-align: center;">
+          <div style="background: var(--primary); color: white; padding: 15px; border-radius: 12px; font-weight: 700;">Mon</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: var(--primary); color: white; padding: 15px; border-radius: 12px; font-weight: 700;">Tue</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: var(--primary); color: white; padding: 15px; border-radius: 12px; font-weight: 700;">Wed</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: var(--primary); color: white; padding: 15px; border-radius: 12px; font-weight: 700;">Thu</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: var(--secondary); color: white; padding: 15px; border-radius: 12px; font-weight: 700;">Fri</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: #e0e0e0; color: #999; padding: 15px; border-radius: 12px; font-weight: 700;">Sat</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="background: #e0e0e0; color: #999; padding: 15px; border-radius: 12px; font-weight: 700;">Sun</div>
+        </div>
+      </div>
+
+      <h4 style="margin-bottom: 20px; color: var(--dark); font-weight: 700;">Statistics</h4>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div style="background: linear-gradient(135deg, var(--primary), #2ecc71); color: white; padding: 20px; border-radius: 15px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800;" id="totalXP">0</div>
+          <div style="font-size: 0.9rem; margin-top: 5px;">Total XP</div>
+        </div>
+        <div style="background: linear-gradient(135deg, var(--secondary), #ffb700); color: white; padding: 20px; border-radius: 15px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800;" id="currentStreak">0</div>
+          <div style="font-size: 0.9rem; margin-top: 5px;">🔥 Day Streak</div>
+        </div>
+        <div style="background: linear-gradient(135deg, #ff6b6b, #ff8787); color: white; padding: 20px; border-radius: 15px; text-align: center;">
+          <div style="font-size: 2rem; font-weight: 800;" id="lessonsCount">0</div>
+          <div style="font-size: 0.9rem; margin-top: 5px;">Lessons Completed</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    try {
+      const userData = localStorage.getItem("efkUser");
+      if (!userData) {
+        window.location.href = "login.html";
+      }
+
+      const user = JSON.parse(userData);
+      
+      // Display stats with fallback values
+      document.getElementById("totalXP").innerText = user.xp || 0;
+      document.getElementById("currentStreak").innerText = user.streak || 0;
+      document.getElementById("lessonsCount").innerText = (user.completedLessons ? user.completedLessons.length : user.lessonsCompleted || 0);
+      
+      // Log for debugging
+      console.log("User Stats:", {
+        xp: user.xp,
+        streak: user.streak,
+        lessonsCompleted: user.lessonsCompleted,
+        totalLessons: user.completedLessons ? user.completedLessons.length : 0,
+        quizzesCompleted: user.completedQuizzes ? user.completedQuizzes.length : 0
+      });
+      
+    } catch (error) {
+      console.error("Error loading progress data:", error);
+      // Show error message to user
+      document.body.innerHTML += `
+        <div style="position: fixed; bottom: 20px; right: 20px; background: #ff6b6b; color: white; padding: 15px; border-radius: 8px;">
+          Error loading progress data. <a href="login.html" style="color: white; text-decoration: underline;">Please login again.</a>
+        </div>
+      `;
+      // Redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

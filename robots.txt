@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemaps
+Sitemap: https://efklearning.com/sitemap.xml
+
+# Cache control
+Cache-Control: public, max-age=3600

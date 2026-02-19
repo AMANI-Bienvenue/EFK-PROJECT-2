@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson | EFK Learning</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .language-badge {
+      display: inline-block;
+      background: rgba(31, 158, 110, 0.1);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lesson Header -->
+  <header class="lesson-header">
+    <a href="dashboard.html" style="font-size: 1.5rem; text-decoration: none; color: var(--primary); font-weight: 700;">←</a>
+    <div style="flex: 1; text-align: center;">
+      <span id="courseName" style="font-weight: 600; color: #666;">English Basics</span>
+    </div>
+    <div class="lesson-progress">
+      <div class="progress-dot completed"></div>
+      <div class="progress-dot completed"></div>
+      <div class="progress-dot active"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <span id="lessonCounter" style="font-weight: 600; color: #666; margin-left: 15px;">3/5</span>
+  </header>
+
+  <!-- Lesson Container -->
+  <div class="lesson-container">
+    <div class="lesson-content" id="lessonContent">
+      <!-- Content will be loaded here -->
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/lesson.js"></script>
+</body>
+</html>

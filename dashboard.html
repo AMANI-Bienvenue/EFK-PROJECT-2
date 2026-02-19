@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard | EFK Learning - Your personalized language learning dashboard with progress tracking, lessons, and achievements." />
+  <title>Dashboard | EFK Learning</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background-color: var(--light);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: var(--shadow-xl);
+      animation: slideUp 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .language-options {
+      display: grid;
+      gap: 15px;
+    }
+
+    .language-option {
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      background: var(--light);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .language-option:hover {
+      border-color: var(--primary);
+      background: rgba(31, 158, 110, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .language-option-flag {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .dashboard-greeting {
+      animation: slideInLeft 0.6s ease;
+    }
+
+    .games-banner {
+      margin-top: 40px;
+      padding: 25px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 15px;
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .games-banner h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.5rem;
+    }
+
+    .games-banner p {
+      margin: 0 0 15px 0;
+      opacity: 0.95;
+    }
+
+    .games-banner .btn-primary {
+      background: white;
+      color: var(--primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="dashboard-header" role="banner">
+    <h2 aria-label="EFK Learning Dashboard">🦉 EFK Learning</h2>
+    <div class="user-stats">
+      <div class="stat" title="Your current streak">
+        <div class="stat-value" id="streakCount" aria-live="polite">0</div>
+        <div class="stat-label">🔥 Streak</div>
+      </div>
+      <div class="stat" title="Total XP earned">
+        <div class="stat-value" id="xpCount" aria-live="polite">0</div>
+        <div class="stat-label">⭐ XP</div>
+      </div>
+      <a href="activity.html" class="btn-secondary" title="View your activity history">📊 Activity</a>
+      <button id="logoutBtn" class="btn-outline" aria-label="Logout from account">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-container">
+
+    <div class="dashboard-greeting">
+      <h3 id="welcomeText">Welcome 👋</h3>
+      <p class="dashboard-subtitle">Pick a language and start your learning journey today</p>
+    </div>
+
+    <!-- Games Section -->
+    <div class="games-banner">
+      <h3 style="margin: 0 0 10px 0; font-size: 1.5rem;">🎮 Want to Practice Faster?</h3>
+      <p style="margin: 0 0 15px 0;">Play interactive language games to boost your learning!</p>
+      <a href="games.html" class="btn-primary" style="background: white; color: var(--primary); font-weight: 700;">Play Games Now →</a>
+    </div>
+
+    <!-- Language Cards -->
+    <div class="language-grid">
+
+      <div class="language-card" onclick="startCourse('english')">
+        <h4>🇬🇧 English Basics</h4>
+        <p>Beginner Level • 5 lessons</p>
+        <div class="progress-bar">
+          <div class="progress" id="englishProgress" style="width: 0%;"></div>
+        </div>
+        <p class="progress-text" id="englishText">0/5 lessons completed</p>
+        <button class="btn-primary small-btn" onclick="event.stopPropagation();" aria-label="Start English course">Start Course</button>
+      </div>
+
+      <div class="language-card" onclick="startCourse('french')">
+        <h4>🇫🇷 French Fundamentals</h4>
+        <p>Beginner Level • 5 lessons</p>
+        <div class="progress-bar">
+          <div class="progress" id="frenchProgress" style="width: 0%;"></div>
+        </div>
+        <p class="progress-text" id="frenchText">0/5 lessons completed</p>
+        <button class="btn-primary small-btn" onclick="event.stopPropagation();" aria-label="Start French course">Start Course</button>
+      </div>
+
+      <div class="language-card" onclick="startCourse('kinyarwanda')">
+        <h4>🇷🇼 Kinyarwanda Basics</h4>
+        <p>Beginner Level • 5 lessons</p>
+        <div class="progress-bar">
+          <div class="progress" id="kinyarwandaProgress" style="width: 0%;"></div>
+        </div>
+        <p class="progress-text" id="kinyarwandaText">0/5 lessons completed</p>
+        <button class="btn-primary small-btn" onclick="event.stopPropagation();" aria-label="Start Kinyarwanda course">Start Course</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Modal for Language Selection Confirmation -->
+  <div id="languageModal" class="modal" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-title" id="modalTitle">Ready to Learn?</div>
+      <div style="text-align: center; margin-bottom: 25px; color: var(--text-light);">
+        You're about to start <strong id="selectedLanguageName"></strong> lessons. Make sure you're ready!
+      </div>
+      <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="closeModal()" class="btn-outline" aria-label="Cancel">Cancel</button>
+        <a href="lesson.html" class="btn-primary" id="startLessonBtn" aria-label="Start first lesson">Start Lesson 1</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/dashboard.js"></script>
+  <script>
+    // Check if user is logged in
+    const userData = localStorage.getItem("efkUser");
+    if (!userData) {
+      window.location.href = "login.html";
+    }
+
+    const user = JSON.parse(userData);
+    
+    // Display user info
+    document.getElementById("welcomeText").innerText = `Welcome back, ${user.name}! 👋`;
+    document.getElementById("streakCount").innerText = user.streak || 0;
+    document.getElementById("xpCount").innerText = user.xp || 0;
+
+    // Update progress bars based on completed lessons
+    function updateProgress() {
+      const completedLessons = user.completedLessons || [];
+      
+      const englishCount = completedLessons.filter(l => l.language === 'english').length;
+      const frenchCount = completedLessons.filter(l => l.language === 'french').length;
+      const kinyarwandaCount = completedLessons.filter(l => l.language === 'kinyarwanda').length;
+      
+      document.getElementById('englishProgress').style.width = (englishCount / 5) * 100 + '%';
+      document.getElementById('frenchProgress').style.width = (frenchCount / 5) * 100 + '%';
+      document.getElementById('kinyarwandaProgress').style.width = (kinyarwandaCount / 5) * 100 + '%';
+      
+      document.getElementById('englishText').innerText = `${englishCount}/5 lessons completed`;
+      document.getElementById('frenchText').innerText = `${frenchCount}/5 lessons completed`;
+      document.getElementById('kinyarwandaText').innerText = `${kinyarwandaCount}/5 lessons completed`;
+    }
+
+    updateProgress();
+
+    // Language selection
+    function startCourse(language) {
+      const languageNames = {
+        english: '🇬🇧 English Basics',
+        french: '🇫🇷 French Fundamentals',
+        kinyarwanda: '🇷🇼 Kinyarwanda Basics'
+      };
+
+      // Save selected language to user data
+      user.selectedLanguage = language;
+      localStorage.setItem("efkUser", JSON.stringify(user));
+
+      // Show modal
+      document.getElementById('selectedLanguageName').innerText = languageNames[language];
+      document.getElementById('languageModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('languageModal').classList.remove('show');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('languageModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Add animation on page load
+    window.addEventListener("load", () => {
+      const cards = document.querySelectorAll(".language-card");
+      cards.forEach((card, index) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        setTimeout(() => {
+          card.style.transition = "all 0.5s ease";
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, index * 100);
+      });
+    });
+
+    // Update progress when user returns
+    window.addEventListener("focus", () => {
+      const updatedUser = JSON.parse(localStorage.getItem("efkUser") || userData);
+      document.getElementById("streakCount").innerText = updatedUser.streak || 0;
+      document.getElementById("xpCount").innerText = updatedUser.xp || 0;
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
